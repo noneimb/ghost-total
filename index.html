@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>Ghost Total | Check a CSV merge</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><strong>Ghost Total</strong><small>Offline CSV check</small></header>
+<h1>Check a merge before trusting the total.</h1>
+<p>Each sale should match one reference row. Check what happens if a code repeats or disappears.</p>
+<section class="form">
+<div><label>1. Sales file<input type="file" id="sales" accept=".csv,text/csv"></label>
+<label>Sales key<select id="a"></select></label><label>Second key<select id="a2"></select></label></div>
+<div><label>2. Reference file<input type="file" id="ref" accept=".csv,text/csv"></label>
+<label>Reference key<select id="b"></select></label><label>Second key<select id="b2"></select></label></div>
+<div><label>3. Keep these sales<select id="mode"><option value="inner">Only matches (inner join)</option>
+<option value="left">All sales (left join)</option></select></label>
+<label>Amount per sale<select id="money"></select></label>
+<label>Currency<select id="unit"><option>USD</option><option>EUR</option><option>GBP</option>
+<option>UAH</option><option>CAD</option><option>AUD</option></select></label></div>
+</section>
+<nav><span id="status"></span><button id="sample">Reload example</button></nav>
+<p id="error" role="alert"></p>
+<section id="report" hidden>
+<article aria-live="polite">
+<small id="meta"></small><h2 id="title"></h2>
+<div class="figures"><div>Sales before<b id="before"></b></div><div>After merge<b id="after"></b></div>
+<div>Net change<b id="net"></b></div><div>Absolute change<b id="gross"></b></div></div>
+<p id="note"></p>
+</article>
+<nav><strong id="list"></strong><button id="save">Save findings (.json)</button></nav>
+<div class="scroll"><table><thead><tr><th>Sales record</th><th>Key</th><th>Matches</th>
+<th>Reference records</th><th>Sale</th><th>Change</th></tr></thead><tbody></tbody></table></div>
+<p id="hint"></p>
+</section>
+<details><summary>How the check works</summary>
+<p>Choose two UTF-8 comma-separated CSVs with headers. Limit per file is 1 MB, 30,000 records and 64 columns.
+Use one currency with up to two decimals, like -19.90. Currency changes the label only.</p>
+<p>Keys must match exactly, including case, spaces and zeros. A blank key never matches.
+A second key checks both fields together. The header counts as record 1. Quoted newlines stay in one record.</p>
+<p>Absolute change adds each row’s increase or decrease without cancelling opposite signs.
+A refund can lower the total when repeated. Matching once cannot prove the reference describes the correct item.
+Only sales are checked. Saved findings include flagged key values and amounts. No files leave this page.</p>
+</details></main>
+<script src="audit.js"></script><script src="screen.js"></script></body></html>

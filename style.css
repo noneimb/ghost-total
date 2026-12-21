@@ -1,0 +1,49 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ee;color:#153835;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1060px,93%);margin:24px auto 50px}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #99b4ac;padding-bottom:12px}
+strong,h1,h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.03em}
+strong{font-size:25px}
+small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(35px,5vw,55px);line-height:1.04;margin:25px 0 10px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:7px 0 18px}
+p{margin:9px 0 16px}
+.form,.figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.form{background:white;border:1px solid #c0cec7;padding:18px;border-radius:12px}
+label,button,table,nav,.figures{font-size:14px}
+label{display:block;font-weight:550}
+label+label{margin-top:9px}
+input,select,button{color:inherit;background:white;border:1px solid #91aca5;border-radius:6px;padding:8px}
+input,select{width:100%;margin-top:3px;height:38px;font-size:15px}
+input{padding:6px;font-size:13px}
+button,input,select,summary{cursor:pointer}
+button:hover,select:hover{background:#e5f5ee}
+:focus-visible{outline:3px solid #db661b;outline-offset:2px}
+nav{margin:12px 0;flex-wrap:wrap}
+article{background:#163e3c;color:#fffef6;padding:20px 24px;border-radius:12px}
+article p{margin:12px 0 0;font-size:14px}
+article small{color:#bbdfd2}
+.figures{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #65837e;padding-top:12px}
+b{display:block;font-size:clamp(17px,2.4vw,26px);font-weight:550}
+.warn b#gross{color:#ffcb8a}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;background:white;text-align:left}
+td,th{padding:9px 12px;border-bottom:1px solid #d6e0d9}
+th{background:#dee9e2}
+th:nth-last-child(-n+2),td:nth-last-child(-n+2){text-align:right}
+td:nth-child(2){font:14px monospace;white-space:pre}
+#error{color:#922f0d;font-weight:bold}
+#hint{font-weight:500}
+details{border-top:1px solid #adbfba;padding-top:12px;font-size:14px}
+body{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+@media(max-width:720px){
+.form>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+label:first-child{grid-column:span 2}
+label+label{margin:0}
+.form{grid-template-columns:100%;gap:15px;padding:13px}
+.figures{grid-template-columns:1fr 1fr}
+article{padding:15px}
+input,select{font-size:16px}
+small{font-size:10px}
+}
