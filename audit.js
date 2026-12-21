@@ -7,7 +7,7 @@ function requireThat(condition, reason) {
 // Count records rather than lines. A field in quotes can contain line breaks.
 function parseCSV(input) {
   const text = input.replace(/^\uFEFF/, "");
-  requireThat(text.length <= 1_000_000, "Use a CSV of at most 1 MB.");
+  requireThat(new TextEncoder().encode(input).length <= 1_000_000, "Use a CSV of at most 1 MB.");
   requireThat(!text.includes("\0"), "Found a null character. Export as UTF-8 CSV.");
   const grid = [];
   let row = [], field = "", quoted = false, closed = false;
