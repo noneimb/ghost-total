@@ -58,8 +58,8 @@ function render() {
       for (const v of [f.record,f.key ?? "Blank",f.count,refs || "—",format(f.value),format(f.delta)])
         row.insertCell().textContent = v;
     }
-    const demo = !el("sales").files.length;
-    show("hint",demo ? "Try Item ID as the only key on both sides. The planter changed its code." :
+    const field = flags.length && candidate(left,right,amount);
+    show("hint",field ? "Try “"+field+"” alone on both sides. Each sale matches once. Verify the field’s meaning." :
       "Check the meaning of each key. A repeat can be intentional when an item ships in parts.");
     const keys = [a.map(i => left.head[i]),b.map(i => right.head[i])];
     findings = {mode,currency,keys,amount:left.head[amount],unit:"hundredths",rows:left.rows.length,...result};

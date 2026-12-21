@@ -94,4 +94,13 @@ function audit(left, right, a, b, amount, keepMissing) {
   return {before, after, out, missing, added, lost, exposure, flags};
 }
 
-if (typeof module !== "undefined") module.exports = {audit, parseCSV, key, cents};
+// A key with perfect coverage is a lead. Only the user knows what the columns mean.
+function candidate(left, right, amount) {
+  for (const [i,name] of left.head.entries()) {
+    const j = right.head.indexOf(name);
+    if (i === amount || j < 0) continue;
+    const groups = indexRows(right.rows,[j]);
+    if (left.rows.every(s => groups.get(key(s,[i]))?.count === 1)) return name;
+  }
+}
+if (typeof module !== "undefined") module.exports = {audit, parseCSV, key, cents, candidate};
